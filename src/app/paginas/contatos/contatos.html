@@ -1,0 +1,27 @@
+<h1>Formulário de Contatos</h1>
+
+<br>
+
+<form class="mb-3">
+    <label for="nome" class="form-label">Nome</label>
+    <input id="nome" name="nome" type="text" [(ngModel)]="nome" class="form-control" />
+</form>
+
+<form class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input id="email" name="email" type="email" [(ngModel)]="email" class="form-control" />
+</form>
+
+<form class="mb-3">
+    <label for="telefone" class="form-label">Telefone</label>
+    <input id="telefone" name="telefone" type="tel" [(ngModel)]="telefone" class="form-control" />
+</form>
+
+<button type="button" class="btn btn-primary" (click)="mostrarCard()">Enviar</button>
+
+<section *ngIf="exibirCard" class="card mt-4 p-4">
+    <h3>Dados enviados</h3>
+    <p><strong>Nome:</strong> {{ nome || 'não informado' }}</p>
+    <p><strong>Email:</strong> {{ email || 'não informado' }}</p>
+    <p><strong>Telefone:</strong> {{ telefone || 'não informado' }}</p>
+</section>
